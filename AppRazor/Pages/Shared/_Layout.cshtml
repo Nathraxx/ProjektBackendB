@@ -97,10 +97,11 @@
             </a>
 
             <ul class="nav nav-pills">
-                <li class="nav-item"><a asp-area="" asp-controller="/index" asp-action="Index" class="nav-link"
-                                            aria-current="page">Home</a></li>
-                    <li class="nav-item"><a href="~/index.html" class="nav-link" aria-current="page">Static</a></li>
-                </ul>
+                <li class="nav-item"><a asp-page="/Index" class="nav-link" aria-current="page">Home</a></li>
+                <li class="nav-item"><a asp-page="/DataSourceInfo" class="nav-link">Overview</a></li>
+                <li class="nav-item"><a asp-page="/Members/Seed" class="nav-link">Seed</a></li>
+                <li class="nav-item"><a href="~/index.html" class="nav-link" aria-current="page">Static</a></li>
+            </ul>
             </header>
         </div>
 

@@ -1,0 +1,39 @@
+@model SeedViewModel
+@{
+    ViewData["Title"] = "Seed";
+}
+
+<div class="container px-4 py-4" id="seed">
+    <h2 class="pb-2 border-bottom">Seed friends</h2>
+
+    <p>
+        The database currently contains @Model.NrOfFriends friends. Choose the number of items to seed.
+        You may optionally remove the old data before seeding.
+    </p>
+
+    <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+        <div class="col-md-7 col-lg-8">
+            <form asp-action="Seed" method="post" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label asp-for="NrOfItemsToSeed" class="form-label">Number of items</label>
+                        <input asp-for="NrOfItemsToSeed" type="number" min="0" class="form-control">
+                        <span asp-validation-for="NrOfItemsToSeed" class="invalid-feedback"></span>
+
+                        <div class="form-check mt-3">
+                            <input asp-for="RemoveSeeds" class="form-check-input">
+                            <label asp-for="RemoveSeeds" class="form-check-label">Clear before seeding</label>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-100 btn btn-primary btn-lg my-4" type="submit">Seed</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section script
+{
+    <partial name="_ValidationScriptsPartial" />
+}

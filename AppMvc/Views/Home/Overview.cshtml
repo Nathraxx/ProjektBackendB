@@ -1,0 +1,71 @@
+@using Models.DTO
+@model GstUsrInfoAllDto
+@{
+    ViewData["Title"] = "Data overview";
+}
+
+<div class="container px-4 py-4" id="data-overview">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#boombox" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+                <p>@Model.Db.NrSeededFriends seeded Friends</p>
+                <p>@Model.Db.NrUnseededFriends unseeded Friends</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#album" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
+                <p>@Model.Db.NrSeededAddresses seeded Addresses</p>
+                <p>@Model.Db.NrUnseededAddresses unseeded Addresses</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#artist" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+                <p>@Model.Db.NrSeededPets seeded Pets</p>
+                <p>@Model.Db.NrUnseededPets unseeded Pets</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#artist" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+                <p>@Model.Db.NrSeededQuotes seeded Quotes</p>
+                <p>@Model.Db.NrUnseededQuotes unseeded Quotes</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
+                <use xlink:href="#artist" />
+            </svg>
+            <div>
+                <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by country</h3>
+                @{
+                    var friendsByCountry = Model.Friends
+                        .GroupBy(friend => friend.Country)
+                        .OrderBy(group => group.Key);
+                }
+                @if (!friendsByCountry.Any())
+                {
+                    <p>none</p>
+                }
+                @foreach (var country in friendsByCountry)
+                {
+                    <p class="mb-0">@country.Sum(friend => friend.NrFriends) @country.Key</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

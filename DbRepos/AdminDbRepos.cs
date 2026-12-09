@@ -17,7 +17,6 @@ namespace DbRepos;
 
 public class AdminDbRepos
 {
-    private const string _seedSource = "./app-seeds.json";
     private readonly ILogger<AdminDbRepos> _logger;
     private Encryptions _encryptions;
     private readonly MainDbContext _dbContext;
@@ -55,9 +54,8 @@ public class AdminDbRepos
         //First of all make sure the database is cleared from all seeded data
         await RemoveSeedAsync(true);
 
-        //Create a seeder
-        var fn = Path.GetFullPath(_seedSource);
-        var seeder = new SeedGenerator(fn);
+        //Use the built-in seed data
+        var seeder = new SeedGenerator();
 
         //Seeding the  quotes table
         var quotes = seeder.AllQuotes.Select(q => new QuoteDbM(q)).ToList();
