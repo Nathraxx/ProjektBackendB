@@ -100,45 +100,46 @@
                 <li class="nav-item"><a asp-page="/Index" class="nav-link" aria-current="page">Home</a></li>
                 <li class="nav-item"><a asp-page="/DataSourceInfo" class="nav-link">Overview</a></li>
                 <li class="nav-item"><a asp-page="/Members/Seed" class="nav-link">Seed</a></li>
+                <li class="nav-item"><a asp-page="/ListOfFriends" class="nav-link">Friends</a></li>
                 <li class="nav-item"><a href="~/index.html" class="nav-link" aria-current="page">Static</a></li>
             </ul>
-            </header>
-        </div>
+        </header>
+    </div>
 
-        <main>
-            @RenderBody()
-        </main>
+    <main>
+        @RenderBody()
+    </main>
 
-        <!-- PASTE HERE: the modal block -->
+    <!-- PASTE HERE: the modal block -->
         
 
-        <!-- Modal that DO NOT close if you click outside the modal or hot escape -->
+    <!-- Modal that DO NOT close if you click outside the modal or hot escape -->
        
-        <!-- Part of page Frame -->
-        <!-- Footer with copyright notice -->
-        <div class="container">
-            <footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
-                <div class="col mb-2">
-                    <a asp-area="" asp-controller="/index" asp-action="Index"
-                       class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
-                        <span class="mb-3 mb-md-0 text-body-secondary">&copy;&nbsp;2026&nbsp;Seido&nbsp;AB</span>
-                    </a>
-                </div>
-            </footer>
-        </div>
+    <!-- Part of page Frame -->
+    <!-- Footer with copyright notice -->
+    <div class="container">
+        <footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
+            <div class="col mb-2">
+                <a asp-area="" asp-controller="/index" asp-action="Index"
+                   class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+                    <span class="mb-3 mb-md-0 text-body-secondary">&copy;&nbsp;2026&nbsp;Seido&nbsp;AB</span>
+                </a>
+            </div>
+        </footer>
+    </div>
  
-        <!-- Part of page Frame -->
-        <!-- Bootstrap Javascript -->
-        <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <!-- Part of page Frame -->
+    <!-- Bootstrap Javascript -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
 
-        <!-- .NET unobstrusive validation -->
-        <script src="~/lib/jquery/dist/jquery.js"></script>
+    <!-- .NET unobstrusive validation -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
 
-        <!-- SeidoAB script helpers -->
-        <script src="~/js/seido/modals.js" asp-append-version="true"></script>
-        <script src="~/js/seido/select-list-items.js" asp-append-version="true"></script>
+    <!-- SeidoAB script helpers -->
+    <script src="~/js/seido/modals.js" asp-append-version="true"></script>
+    <script src="~/js/seido/select-list-items.js" asp-append-version="true"></script>
 
-        @await RenderSectionAsync("script", false)
-    </body>
+    @await RenderSectionAsync("script", false)
+</body>
 
 </html>

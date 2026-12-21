@@ -12,6 +12,7 @@ public class HomeController : Controller
     readonly ILogger<HomeController> _logger;
     readonly IAdminService _service = null;
 
+
     public HomeController(ILogger<HomeController> logger, IAdminService service)
     {
         _logger = logger;

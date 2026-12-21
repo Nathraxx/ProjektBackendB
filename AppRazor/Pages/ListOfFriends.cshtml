@@ -1,0 +1,45 @@
+@page
+@using Models
+@model ListOfFriendsModel
+@{
+    ViewData["Title"] = "List friends";
+}
+<!-- Page List of friends -->
+<div class="container px-4 py-4" id="list-of-friends">
+    <h2 class="pb-2 border-bottom">List of Friends</h2>
+
+    <p>Below are some of your friends and their addresses.</p>
+
+    <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+        <div class="col-md-7 col-lg-10">
+            <div class="row mb-2 text-center">
+                <div class="col-md-12 themed-grid-head-col">Friend Names</div>
+            </div>
+
+            <div class="row mb-2 text-center">
+                
+                @if (Model.Friends is not null)
+                {
+                    @foreach (var item in Model.Friends)
+                    {
+                        <div class="col-md-12 themed-grid-col">
+                            <strong>@item.FirstName @item.LastName</strong>
+                            
+                        </div>
+                        @if (item.Address is not null)
+                        {
+                            <div>
+                                @item.Address.StreetAddress, @item.Address.City,
+                                @item.Address.ZipCode, @item.Address.Country
+                            </div>
+
+                        }
+                    }
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+ 
