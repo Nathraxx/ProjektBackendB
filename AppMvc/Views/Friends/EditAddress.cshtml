@@ -1,0 +1,64 @@
+@model EditFriendAddressViewModel
+@{
+    ViewData["Title"] = "Edit friend address";
+}
+
+<div class="container px-4 py-4" id="edit-friend-address">
+    <form asp-controller="Friends" asp-action="EditAddress" method="post" class="needs-validation" novalidate>
+        <h2 class="pb-2 border-bottom">Edit address</h2>
+        <p>If this friend does not have an address yet, saving will create one.</p>
+
+        <input asp-for="FriendId" type="hidden" />
+        <input asp-for="PageNr" type="hidden" />
+        <input asp-for="UseSeeds" type="hidden" />
+        <input asp-for="SearchFilter" type="hidden" />
+        <input asp-for="CountryFilter" type="hidden" />
+        <input asp-for="CityFilter" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="StreetAddress" class="form-label">Street address</label>
+                <input asp-for="StreetAddress" class="form-control" />
+                <span asp-validation-for="StreetAddress" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ZipCode" class="form-label">Zip code</label>
+                <input asp-for="ZipCode" class="form-control" type="number" />
+                <span asp-validation-for="ZipCode" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="City" class="form-label">City</label>
+                <input asp-for="City" class="form-control" />
+                <span asp-validation-for="City" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Country" class="form-label">Country</label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="invalid-feedback"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a asp-controller="Friends"
+               asp-action="ViewFriend"
+               asp-route-id="@Model.FriendId"
+               asp-route-pageNr="@Model.PageNr"
+               asp-route-useSeeds="@Model.UseSeeds"
+               asp-route-searchFilter="@Model.SearchFilter"
+               asp-route-countryFilter="@Model.CountryFilter"
+               asp-route-cityFilter="@Model.CityFilter"
+               class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section script
+{
+    <partial name="_ValidationScriptsPartial" />
+}

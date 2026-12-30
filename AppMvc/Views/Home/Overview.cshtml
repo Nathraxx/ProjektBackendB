@@ -1,5 +1,5 @@
 @using Models.DTO
-@model GstUsrInfoAllDto
+@model DataSourceInfoViewModel
 @{
     ViewData["Title"] = "Data overview";
 }
@@ -12,8 +12,8 @@
             </svg>
             <div>
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
-                <p>@Model.Db.NrSeededFriends seeded Friends</p>
-                <p>@Model.Db.NrUnseededFriends unseeded Friends</p>
+                <p>@Model.Info.Db.NrSeededFriends seeded Friends</p>
+                <p>@Model.Info.Db.NrUnseededFriends unseeded Friends</p>
             </div>
         </div>
         <div class="col d-flex align-items-start">
@@ -22,8 +22,8 @@
             </svg>
             <div>
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
-                <p>@Model.Db.NrSeededAddresses seeded Addresses</p>
-                <p>@Model.Db.NrUnseededAddresses unseeded Addresses</p>
+                <p>@Model.Info.Db.NrSeededAddresses seeded Addresses</p>
+                <p>@Model.Info.Db.NrUnseededAddresses unseeded Addresses</p>
             </div>
         </div>
         <div class="col d-flex align-items-start">
@@ -32,8 +32,8 @@
             </svg>
             <div>
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
-                <p>@Model.Db.NrSeededPets seeded Pets</p>
-                <p>@Model.Db.NrUnseededPets unseeded Pets</p>
+                <p>@Model.Info.Db.NrSeededPets seeded Pets</p>
+                <p>@Model.Info.Db.NrUnseededPets unseeded Pets</p>
             </div>
         </div>
         <div class="col d-flex align-items-start">
@@ -42,8 +42,8 @@
             </svg>
             <div>
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
-                <p>@Model.Db.NrSeededQuotes seeded Quotes</p>
-                <p>@Model.Db.NrUnseededQuotes unseeded Quotes</p>
+                <p>@Model.Info.Db.NrSeededQuotes seeded Quotes</p>
+                <p>@Model.Info.Db.NrUnseededQuotes unseeded Quotes</p>
             </div>
         </div>
         <div class="col d-flex align-items-start">
@@ -53,7 +53,7 @@
             <div>
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by country</h3>
                 @{
-                    var friendsByCountry = Model.Friends
+                    var friendsByCountry = Model.Info.Friends
                         .Where(friend => friend.Country is not null && friend.City is null)
                         .OrderBy(friend => friend.Country);
                 }
@@ -67,5 +67,53 @@
                 }
             </div>
         </div>
+        <section class="mt-4" aria-labelledby="friends-and-pets-by-city">
+            <h3 id="friends-and-pets-by-city" class="pb-2 border-bottom">Friends and pets by city</h3>
+
+            <form method="get" asp-controller="Home" asp-action="Overview" class="row g-3 align-items-end mb-4">
+                <div class="col-md-5">
+                    <label asp-for="SelectedCountry" class="form-label">Country</label>
+                    <select asp-for="SelectedCountry" class="form-select">
+                        @foreach (var country in Model.Countries)
+                        {
+                            <option value="@country">@country</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Show</button>
+                </div>
+            </form>
+
+            @if (Model.Cities.Count > 0)
+            {
+                <h4>@Model.SelectedCountry</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">City</th>
+                                <th scope="col">Friends</th>
+                                <th scope="col">Pets</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var city in Model.Cities)
+                            {
+                                <tr>
+                                    <th scope="row">@city.City</th>
+                                    <td>@city.NrFriends</td>
+                                    <td>@city.NrPets</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p>No city data is available for the selected country.</p>
+            }
+        </section>
     </div>
 </div>

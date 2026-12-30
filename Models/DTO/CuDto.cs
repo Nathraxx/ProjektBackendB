@@ -41,18 +41,18 @@ public class FriendCuDto
     public void EnsureValidity()
     {
         // RegEx check to ensure filter only contains a-z, 0-9, and spaces
-        if (!string.IsNullOrEmpty(FirstName) && !Regex.IsMatch(FirstName, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(FirstName) && !Regex.IsMatch(FirstName, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("FirstName can only contain letters (a-z), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(LastName) && !Regex.IsMatch(LastName, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(LastName) && !Regex.IsMatch(LastName, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("LastName can only contain letters (a-z), numbers (0-9), and spaces.");
         }
         if (!string.IsNullOrEmpty(Email) &&
             !Regex.IsMatch(
                 Email,
-                @"^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$"))
+                @"^[\p{L}\p{M}\p{Nd}!#$%&'*+/=?^_`{|}~-]+(?:\.[\p{L}\p{M}\p{Nd}!#$%&'*+/=?^_`{|}~-]+)*@(?:[\p{L}\p{M}\p{Nd}](?:[\p{L}\p{M}\p{Nd}-]{0,61}[\p{L}\p{M}\p{Nd}])?\.)+[\p{L}\p{M}]{2,63}$"))
         {
             throw new ArgumentException("Email has to be a valid email address with a valid domain suffix.");
         }
@@ -97,15 +97,15 @@ public class AddressCuDto
     public void EnsureValidity()
     {
         // RegEx check to ensure filter only contains a-z, 0-9, and spaces
-        if (!string.IsNullOrEmpty(StreetAddress) && !Regex.IsMatch(StreetAddress, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(StreetAddress) && !Regex.IsMatch(StreetAddress, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("StreetAddress can only contain letters (a-z), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(City) && !Regex.IsMatch(City, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(City) && !Regex.IsMatch(City, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("City can only contain letters (a-z), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(Country) && !Regex.IsMatch(Country, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(Country) && !Regex.IsMatch(Country, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("Country can only contain letters (a-z), numbers (0-9), and spaces.");
         }
@@ -138,7 +138,7 @@ public class PetCuDto
     public void EnsureValidity()
     {
         // RegEx check to ensure filter only contains a-z, 0-9, and spaces
-        if (!string.IsNullOrEmpty(Name) && !Regex.IsMatch(Name, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(Name) && !Regex.IsMatch(Name, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("Name can only contain letters (a-z), numbers (0-9), and spaces.");
         }
@@ -171,11 +171,11 @@ public class QuoteCuDto
     public void EnsureValidity()
     {
         // RegEx check to ensure filter only contains a-z, 0-9, spaces, and punctuation (.,!?')
-        if (!string.IsNullOrEmpty(Quote) && !Regex.IsMatch(Quote, @"^[a-zA-Z0-9\s.,!?']*$"))
+        if (!string.IsNullOrEmpty(Quote) && !Regex.IsMatch(Quote, @"^[\p{L}\p{M}\p{Nd}\s.,!?']*$"))
         {
             throw new ArgumentException("Quote can only contain letters (a-z), numbers (0-9), spaces, and punctuation (.,!?').");
         }
-        if (!string.IsNullOrEmpty(Author) && !Regex.IsMatch(Author, @"^[a-zA-Z0-9\s]*$"))
+        if (!string.IsNullOrEmpty(Author) && !Regex.IsMatch(Author, @"^[\p{L}\p{M}\p{Nd}\s]*$"))
         {
             throw new ArgumentException("Author can only contain letters (a-z), numbers (0-9), and spaces.");
         }

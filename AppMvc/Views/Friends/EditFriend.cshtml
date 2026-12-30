@@ -1,0 +1,63 @@
+@model EditFriendViewModel
+@{
+    ViewData["Title"] = "Edit friend";
+}
+
+<div class="container px-4 py-4" id="edit-friend">
+    <form asp-controller="Friends" asp-action="EditFriend" method="post" class="needs-validation" novalidate>
+        <h2 class="pb-2 border-bottom">Edit friend</h2>
+
+        <input asp-for="FriendId" type="hidden" />
+        <input asp-for="PageNr" type="hidden" />
+        <input asp-for="UseSeeds" type="hidden" />
+        <input asp-for="SearchFilter" type="hidden" />
+        <input asp-for="CountryFilter" type="hidden" />
+        <input asp-for="CityFilter" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FirstName" class="form-label">First name</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="LastName" class="form-label">Last name</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="invalid-feedback"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Birthday" class="form-label">Birthday</label>
+                <input asp-for="Birthday" class="form-control" type="date" />
+                <span asp-validation-for="Birthday" class="invalid-feedback"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a asp-controller="Friends"
+               asp-action="ViewFriend"
+               asp-route-id="@Model.FriendId"
+               asp-route-pageNr="@Model.PageNr"
+               asp-route-useSeeds="@Model.UseSeeds"
+               asp-route-searchFilter="@Model.SearchFilter"
+               asp-route-countryFilter="@Model.CountryFilter"
+               asp-route-cityFilter="@Model.CityFilter"
+               class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section script
+{
+    <partial name="_ValidationScriptsPartial" />
+}
