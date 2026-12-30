@@ -1,17 +1,17 @@
-To create the AppWebApi
+To rebuild the database and run AppRazor or AppMvc
 
 1. Create the database. With Terminal in folder _scripts 
-   E.g. database name: sql-friends, database type: sqlserver, server: docker, default user: dbo, application: ../AppWebApi
+   E.g. database name: sql-friends, database type: sqlserver, server: docker, default user: dbo, application: ../AppRazor
 
    macOs
-   ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppWebApi
-   ./database-rebuild-all.sh sql-friends mysql docker dbo ../AppWebApi
-   ./database-rebuild-all.sh sql-friends postgresql docker dbo ../AppWebApi
+   ./database-rebuild-all.sh sql-friends sqlserver docker dbo ../AppRazor
+   ./database-rebuild-all.sh sql-friends mysql docker dbo ../AppRazor
+   ./database-rebuild-all.sh sql-friends postgresql docker dbo ../AppRazor
    
    Windows
-   ./database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppWebApi
-   ./database-rebuild-all.ps1 sql-friends mysql docker dbo ../AppWebApi
-   ./database-rebuild-all.ps1 sql-friends postgresql docker dbo ../AppWebApi
+   ./database-rebuild-all.ps1 sql-friends sqlserver docker dbo ../AppRazor
+   ./database-rebuild-all.ps1 sql-friends mysql docker dbo ../AppRazor
+   ./database-rebuild-all.ps1 sql-friends postgresql docker dbo ../AppRazor
 
    Ensure no errors from build, migration or database update
 
@@ -22,15 +22,19 @@ To create the AppWebApi
 
 3. Use SQL Server (mssql) extension to execute SQL script DbContext/SqlScripts/<db_type>/initDatabase.sql
 
-4. Run AppWebApi with or without debugger
+4. Run either web application
 
-   Without debugger:   
-   Open a Terminal in folder AppWebApi run: 
-   dotnet run -lp https 
-   open url: https://localhost:7066/swagger
+   AppRazor:
+   Open a Terminal in folder AppRazor and run:
+   dotnet run --launch-profile http
+   Open http://localhost:5183
 
-   Verify your can execute endpoint Admin/Environment and Guest/Info
+   AppMvc:
+   Open a Terminal in folder AppMvc and run:
+   dotnet run --launch-profile http
+   Open http://localhost:5204
 
-5. Use endpoint Admin/Seed to seed the database, Admin/RemoveSeed to remove the seed
-   Verify database seed with endpoint Guest/Info
-   Play around with all endpoints
+5. Use the Seed page in the application to seed the database.
+   AppRazor Seed page: http://localhost:5183/Members/Seed
+   AppMvc Seed page: http://localhost:5204/Seed/Seed
+   Verify the seed on the Overview page.
