@@ -53,8 +53,8 @@
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by country</h3>
                 @{
                     var friendsByCountry = Model.Info.Friends
-                        .GroupBy(friend => friend.Country)
-                        .OrderBy(group => group.Key);
+                        .Where(friend => friend.Country is not null && friend.City is null)
+                        .OrderBy(friend => friend.Country);
                 }
                 @if (!friendsByCountry.Any())
                 {
@@ -62,9 +62,58 @@
                 }
                 @foreach (var country in friendsByCountry)
                 {
-                    <p class="mb-0">@country.Sum(friend => friend.NrFriends) @country.Key</p>
+                    <p class="mb-0">@country.NrFriends @country.Country</p>
                 }
             </div>
         </div>
+
+        <section class="mt-4" aria-labelledby="friends-and-pets-by-city">
+            <h3 id="friends-and-pets-by-city" class="pb-2 border-bottom">Friends and pets by city</h3>
+
+            <form method="get" asp-page="/DataSourceInfo" class="row g-3 align-items-end mb-4">
+                <div class="col-md-5">
+                    <label asp-for="SelectedCountry" class="form-label">Country</label>
+                    <select asp-for="SelectedCountry" class="form-select">
+                        @foreach (var country in Model.Countries)
+                        {
+                            <option value="@country">@country</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Show</button>
+                </div>
+            </form>
+
+            @if (Model.Cities.Count > 0)
+            {
+                <h4>@Model.SelectedCountry</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">City</th>
+                                <th scope="col">Friends</th>
+                                <th scope="col">Pets</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var city in Model.Cities)
+                            {
+                                <tr>
+                                    <th scope="row">@city.City</th>
+                                    <td>@city.NrFriends</td>
+                                    <td>@city.NrPets</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p>No city data is available for the selected country.</p>
+            }
+        </section>
     </div>
 </div>

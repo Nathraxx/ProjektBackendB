@@ -54,8 +54,8 @@
                 <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by country</h3>
                 @{
                     var friendsByCountry = Model.Friends
-                        .GroupBy(friend => friend.Country)
-                        .OrderBy(group => group.Key);
+                        .Where(friend => friend.Country is not null && friend.City is null)
+                        .OrderBy(friend => friend.Country);
                 }
                 @if (!friendsByCountry.Any())
                 {
@@ -63,7 +63,7 @@
                 }
                 @foreach (var country in friendsByCountry)
                 {
-                    <p class="mb-0">@country.Sum(friend => friend.NrFriends) @country.Key</p>
+                    <p class="mb-0">@country.NrFriends @country.Country</p>
                 }
             </div>
         </div>

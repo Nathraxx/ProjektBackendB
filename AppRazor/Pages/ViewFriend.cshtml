@@ -1,0 +1,199 @@
+@page "{id:guid}"
+@using Models.Interfaces
+@model ViewFriendModel
+@{
+    ViewData["Title"] = "Friend details";
+}
+
+<div class="container px-4 py-4" id="view-friend">
+    <a asp-page="/ListOfFriends"
+       asp-route-pageNr="@Model.PageNr"
+       asp-route-useSeeds="@Model.UseSeeds"
+       asp-route-searchFilter="@Model.SearchFilter"
+       asp-route-countryFilter="@Model.CountryFilter"
+       asp-route-cityFilter="@Model.CityFilter"
+       class="btn btn-outline-secondary mb-3">
+        Back to friends
+    </a>
+
+    <h2 class="pb-2 border-bottom">@Model.Friend.FirstName @Model.Friend.LastName</h2>
+    <a asp-page="/Members/EditFriend"
+       asp-route-id="@Model.Friend.FriendId"
+       asp-route-pageNr="@Model.PageNr"
+       asp-route-useSeeds="@Model.UseSeeds"
+       asp-route-searchFilter="@Model.SearchFilter"
+       asp-route-countryFilter="@Model.CountryFilter"
+       asp-route-cityFilter="@Model.CityFilter"
+       class="btn btn-outline-primary mb-3">
+        Edit friend
+    </a>
+    <a asp-page="/Members/EditFriendAddress"
+       asp-route-id="@Model.Friend.FriendId"
+       asp-route-pageNr="@Model.PageNr"
+       asp-route-useSeeds="@Model.UseSeeds"
+       asp-route-searchFilter="@Model.SearchFilter"
+       asp-route-countryFilter="@Model.CountryFilter"
+       asp-route-cityFilter="@Model.CityFilter"
+       class="btn btn-outline-primary mb-3">
+        Edit address
+    </a>
+
+    <section class="mb-4">
+        <h3>Friend</h3>
+        <dl class="row">
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Friend.Email</dd>
+            <dt class="col-sm-3">Birthday</dt>
+            <dd class="col-sm-9">@(Model.Friend.Birthday?.ToString("d") ?? "Not specified")</dd>
+        </dl>
+    </section>
+
+    <section class="mb-4">
+        <h3>Address</h3>
+        @if (Model.Friend.Address is not null)
+        {
+            <address>
+                @Model.Friend.Address.StreetAddress<br />
+                @Model.Friend.Address.ZipCode @Model.Friend.Address.City<br />
+                @Model.Friend.Address.Country
+            </address>
+        }
+        else
+        {
+            <p>No address.</p>
+        }
+    </section>
+
+    <section class="mb-4">
+        <h3>Pets</h3>
+        @if (Model.Friend.Pets is { Count: > 0 })
+        {
+            <ul>
+                @foreach (IPet pet in Model.Friend.Pets)
+                {
+                    <li class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                        <span>@pet.Name - @pet.Kind, @pet.Mood</span>
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deletePetModal"
+                                data-seido-selected-item-id="@pet.PetId"
+                                data-item-label="@pet.Name">
+                            Delete
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No pets.</p>
+        }
+    </section>
+
+    <section>
+        <h3>Quotes</h3>
+        @if (Model.Friend.Quotes is { Count: > 0 })
+        {
+            <ul>
+                @foreach (IQuote quote in Model.Friend.Quotes)
+                {
+                    <li>
+                        <blockquote class="mb-1">"@quote.QuoteText"</blockquote>
+                        <cite>@quote.Author</cite>
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm ms-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteQuoteModal"
+                                data-seido-selected-item-id="@quote.QuoteId"
+                                data-item-label="@quote.QuoteText">
+                            Delete
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No quotes.</p>
+        }
+    </section>
+</div>
+
+<div class="modal fade" id="deletePetModal" data-bs-backdrop="static" data-bs-keyboard="false"
+     tabindex="-1" aria-labelledby="deletePetModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deletePetModalLabel">Delete pet?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Delete <strong id="deletePetName"></strong> from this friend?
+                <form method="post" asp-page-handler="DeletePet" asp-route-id="@Model.Friend.FriendId"
+                      id="deletePetForm">
+                    <input type="hidden" name="petId" id="deletePetId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="PageNr" value="@Model.PageNr" />
+                    <input type="hidden" name="UseSeeds" value="@Model.UseSeeds" />
+                    <input type="hidden" name="SearchFilter" value="@Model.SearchFilter" />
+                    <input type="hidden" name="CountryFilter" value="@Model.CountryFilter" />
+                    <input type="hidden" name="CityFilter" value="@Model.CityFilter" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="deletePetForm" class="btn btn-danger">Delete pet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteQuoteModal" data-bs-backdrop="static" data-bs-keyboard="false"
+     tabindex="-1" aria-labelledby="deleteQuoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deleteQuoteModalLabel">Remove quote?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Remove this quote from @Model.Friend.FirstName @Model.Friend.LastName?
+                <blockquote id="deleteQuoteText" class="mt-2 mb-0"></blockquote>
+                <form method="post" asp-page-handler="DeleteQuote" asp-route-id="@Model.Friend.FriendId"
+                      id="deleteQuoteForm">
+                    <input type="hidden" name="quoteId" id="deleteQuoteId" data-seido-selected-item-id-target />
+                    <input type="hidden" name="PageNr" value="@Model.PageNr" />
+                    <input type="hidden" name="UseSeeds" value="@Model.UseSeeds" />
+                    <input type="hidden" name="SearchFilter" value="@Model.SearchFilter" />
+                    <input type="hidden" name="CountryFilter" value="@Model.CountryFilter" />
+                    <input type="hidden" name="CityFilter" value="@Model.CityFilter" />
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="deleteQuoteForm" class="btn btn-danger">Remove quote</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section script
+{
+    <script>
+        document.getElementById("deletePetModal").addEventListener("show.bs.modal", function (event) {
+            const button = event.relatedTarget;
+            document.getElementById("deletePetId").value =
+                button.getAttribute("data-seido-selected-item-id");
+            document.getElementById("deletePetName").textContent =
+                button.getAttribute("data-item-label");
+        });
+
+        document.getElementById("deleteQuoteModal").addEventListener("show.bs.modal", function (event) {
+            const button = event.relatedTarget;
+            document.getElementById("deleteQuoteId").value =
+                button.getAttribute("data-seido-selected-item-id");
+            document.getElementById("deleteQuoteText").textContent =
+                button.getAttribute("data-item-label");
+        });
+    </script>
+}

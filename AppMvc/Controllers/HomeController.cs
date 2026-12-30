@@ -69,4 +69,6 @@ public class HomeController : Controller
     {
         return View(new Error { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+    
 }

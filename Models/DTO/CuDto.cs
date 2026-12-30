@@ -49,9 +49,12 @@ public class FriendCuDto
         {
             throw new ArgumentException("LastName can only contain letters (a-z), numbers (0-9), and spaces.");
         }
-        if (!string.IsNullOrEmpty(Email) && !Regex.IsMatch(Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+        if (!string.IsNullOrEmpty(Email) &&
+            !Regex.IsMatch(
+                Email,
+                @"^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$"))
         {
-            throw new ArgumentException("Email has to be a valid email address.");
+            throw new ArgumentException("Email has to be a valid email address with a valid domain suffix.");
         }
         if (Birthday.HasValue)
         {

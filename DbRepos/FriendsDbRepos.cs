@@ -55,9 +55,13 @@ public class FriendsDbRepos
         };
     }
 
-    public async Task<ResponsePageDto<IFriend>> ReadFriendsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize)
+    public async Task<ResponsePageDto<IFriend>> ReadFriendsAsync(
+        bool seeded, bool flat, string filter, int pageNumber, int pageSize,
+        string country = null, string city = null)
     {
-        filter ??= "";
+        filter = filter?.Trim().ToLowerInvariant() ?? "";
+        country = country?.Trim().ToLowerInvariant() ?? "";
+        city = city?.Trim().ToLowerInvariant() ?? "";
         IQueryable<FriendDbM> query;
         if (flat)
         {
@@ -71,30 +75,40 @@ public class FriendsDbRepos
                 .Include(i => i.QuotesDbM);
         }
 
+        query = query.Where(i => i.Seeded == seeded);
+
+        if (filter.Length > 0)
+        {
+            query = query.Where(i =>
+                i.FirstName.ToLower().Contains(filter) ||
+                i.LastName.ToLower().Contains(filter));
+        }
+
+        if (country.Length > 0)
+        {
+            query = query.Where(i =>
+                i.AddressDbM != null && i.AddressDbM.Country.ToLower().Contains(country));
+        }
+
+        if (city.Length > 0)
+        {
+            query = query.Where(i =>
+                i.AddressDbM != null && i.AddressDbM.City.ToLower().Contains(city));
+        }
+
         var ret = new ResponsePageDto<IFriend>()
         {
 #if DEBUG
             ConnectionString = _dbContext.dbConnection,
 #endif
-            DbItemsCount = await query
-
-            //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) &&
-                        (i.FirstName.ToLower().Contains(filter) ||
-                            i.LastName.ToLower().Contains(filter))).CountAsync(),
+            DbItemsCount = await query.CountAsync(),
 
             PageItems = await query
-
-            //Adding filter functionality
-            .Where(i => (i.Seeded == seeded) &&
-                        (i.FirstName.ToLower().Contains(filter) ||
-                            i.LastName.ToLower().Contains(filter)))
-
-            //Adding paging
-            .Skip(pageNumber * pageSize)
-            .Take(pageSize)
-
-            .ToListAsync<IFriend>(),
+                .OrderBy(i => i.LastName)
+                .ThenBy(i => i.FirstName)
+                .Skip(pageNumber * pageSize)
+                .Take(pageSize)
+                .ToListAsync<IFriend>(),
 
             PageNr = pageNumber,
             PageSize = pageSize
